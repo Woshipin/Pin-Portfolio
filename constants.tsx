@@ -78,42 +78,42 @@ export const MILESTONES: Milestone[] = [
 export const CONTACT_DETAILS: ContactInfo[] = [
   {
     type: "Email",
-    value: "lohjinpin@gmail.com", 
-    link: "ahpin7762@gmail.com",
+    value: "", 
+    link: "",
     icon: <Mail className="w-6 h-6" />,
     color: "bg-gradient-to-br from-sky-400 to-blue-600"
   },
   {
     type: "LinkedIn",
-    value: "Loh Jin Pin",
-    link: "https://linkedin.com/in/lohjinpin", 
+    value: "Alex Johnson",
+    link: "https://linkedin.com/in/alexjohnson", 
     icon: <Linkedin className="w-6 h-6" />,
     color: "bg-gradient-to-br from-blue-500 to-indigo-600"
   },
   {
-    type: "WhatsApp (MY)",
-    value: "+60 10-767 7090", 
-    link: "https://wa.me/60107677090",
+    type: "",
+    value: "", 
+    link: "",
     icon: <Phone className="w-6 h-6" />,
     color: "bg-gradient-to-br from-green-400 to-emerald-600"
   },
   {
-    type: "WhatsApp (SG)",
-    value: "+65 8849 9530", 
-    link: "https://wa.me/6588499530",
+    type: "",
+    value: "", 
+    link: "",
     icon: <Phone className="w-6 h-6" />,
     color: "bg-gradient-to-br from-emerald-400 to-teal-600"
   },
   {
     type: "GitHub",
-    value: "github.com/LohJinPin",
-    link: "https://github.com/dashboard",
+    value: "",
+    link: "",
     icon: <Github className="w-6 h-6" />,
     color: "bg-gradient-to-br from-slate-600 to-slate-800"
   },
   {
     type: "Location",
-    value: "Malaysia",
+    value: "",
     link: "#",
     icon: <MapPin className="w-6 h-6" />,
     color: "bg-gradient-to-br from-pink-500 to-rose-600"

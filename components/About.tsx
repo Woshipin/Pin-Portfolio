@@ -76,14 +76,14 @@ const About: React.FC = () => {
                      <div className="w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden mb-6 shadow-2xl bg-gray-200 dark:bg-slate-700 relative group flex-shrink-0 border-4 border-white dark:border-slate-600">
                         <img 
                          src="https://picsum.photos/600/800" 
-                         alt="Loh Jin Pin" 
+                         alt="Alex Johnson" 
                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                      </div>
                      
                      {/* Name */}
-                     <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 text-center">Loh Jin Pin</h3>
+                     <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 text-center">Alex Johnson</h3>
                      
                      {/* Roles Badges */}
                      <div className="flex flex-wrap justify-center gap-3 w-full">

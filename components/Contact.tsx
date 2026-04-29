@@ -100,7 +100,7 @@ const Contact: React.FC = () => {
             <div className="w-full space-y-4">
               {/* Email Button */}
               <a 
-                href="mailto:lohjinpin@gmail.com" 
+                href="" 
                 className="w-full py-4 bg-gradient-to-r from-blue-500 to-violet-600 text-white rounded-xl font-bold shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3"
               >
                 <Mail className="w-5 h-5" />
@@ -109,7 +109,7 @@ const Contact: React.FC = () => {
 
               {/* WhatsApp Button */}
               <a 
-                href="https://wa.me/60123456789" 
+                href="" 
                 target="_blank"
                 rel="noreferrer"
                 className="w-full py-4 bg-[#00b140] hover:bg-[#00a039] text-white rounded-xl font-bold shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3"
@@ -120,7 +120,7 @@ const Contact: React.FC = () => {
 
               {/* LinkedIn Button */}
               <a 
-                href="https://linkedin.com/in/lohjinpin" 
+                href="" 
                 target="_blank"
                 rel="noreferrer"
                 className="w-full py-4 bg-transparent dark:bg-slate-900/50 border border-gray-300 dark:border-slate-700 text-gray-800 dark:text-white rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-slate-800 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3"

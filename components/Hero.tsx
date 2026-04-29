@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
           <h1 className="text-5xl md:text-7xl font-bold mb-4 leading-tight text-gray-900 dark:text-white">
             Hi, I'm <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#04befe] to-[#6253e1] animate-pulse">
-              Loh Jin Pin
+              Alex Johnson
             </span>
           </h1>
           
