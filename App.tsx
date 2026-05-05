@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Moon, Sun, Menu, X, Download, ArrowUp } from 'lucide-react'; // 换成了 ArrowUp
+import { Moon, Sun, Menu, X, Download, ArrowUp } from 'lucide-react';
 import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
@@ -54,7 +54,7 @@ const App: React.FC = () => {
         setShowScrollTop(false);
       }
 
-      const sections = ['home', 'about', 'projects', 'milestone', 'contact'];
+      const sections = ['home', 'about', 'projects', 'experience', 'contact'];
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
@@ -88,7 +88,7 @@ const App: React.FC = () => {
     { name: 'Home', href: '#home', id: 'home' },
     { name: 'About', href: '#about', id: 'about' },
     { name: 'Projects', href: '#projects', id: 'projects' },
-    { name: 'Experience', href: '#milestone', id: 'milestone' },
+    { name: 'Experience', href: '#experience', id: 'experience' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
@@ -142,7 +142,7 @@ const App: React.FC = () => {
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <a href="#" onClick={(e) => { e.preventDefault(); handleNavClick('#home'); }} className="flex items-center gap-3 group">
             <div 
-              className="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-lg group-hover:rotate-12 transition-transform duration-300"
+              className="w-11 h-11 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:rotate-12 transition-transform duration-300"
               style={gradientStyle}
             >
               L
@@ -150,16 +150,18 @@ const App: React.FC = () => {
             <span className="font-bold text-2xl tracking-tight group-hover:text-[#6253e1] transition-colors">Portfolio</span>
           </a>
 
-          <div className="hidden xl:flex items-center gap-5">
-            <div className="flex items-center gap-1 p-1 bg-gray-100/50 dark:bg-slate-800/50 rounded-full border border-gray-200 dark:border-slate-700/50 backdrop-blur-sm">
+          <div className="hidden xl:flex items-center gap-4">
+            
+            {/* 导航条全部采用 rounded-xl 和 rounded-lg 的方块感设计 */}
+            <div className="flex items-center gap-1 p-1.5 bg-gray-100/50 dark:bg-slate-800/50 rounded-xl border border-gray-200 dark:border-slate-700/50 backdrop-blur-sm">
               {navLinks.map((link) => (
                 <a 
                   key={link.name} 
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                  className={`px-6 py-2.5 rounded-full text-base font-medium transition-all duration-300
+                  className={`px-5 py-2 rounded-lg text-[15px] font-medium transition-all duration-300
                     ${activeSection === link.id 
-                      ? 'text-white shadow-md transform scale-105' 
+                      ? 'text-white shadow-md transform scale-[1.02]' 
                       : 'text-slate-600 dark:text-slate-400 hover:bg-gray-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-200'}
                   `}
                   style={activeSection === link.id ? gradientStyle : {}}
@@ -171,27 +173,41 @@ const App: React.FC = () => {
 
             <div className="h-8 w-px bg-gray-300 dark:bg-slate-700 mx-1"></div>
 
-            <button onClick={toggleTheme} className="p-3 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-transparent hover:border-gray-300 dark:hover:border-slate-600">
-              {theme === 'dark' ? <Sun size={22} className="text-yellow-400" /> : <Moon size={22} className="text-slate-600" />}
+            {/* Dark Mode 按钮改成 rounded-xl */}
+            <button onClick={toggleTheme} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-transparent hover:border-gray-300 dark:hover:border-slate-600">
+              {theme === 'dark' ? <Sun size={20} className="text-yellow-400" /> : <Moon size={20} className="text-slate-600" />}
             </button>
 
-            <button className="flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 rounded-full text-base font-bold hover:bg-gray-50 dark:hover:bg-slate-700 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5">
-              <Download size={18} /> CV
-            </button>
+            {/* CV 按钮 (采用与 Hero 相同的炫酷流光边框 + rounded-xl) */}
+            <a 
+              href="/Resume.pdf" 
+              download="Loh_Jin_Pin_Resume.pdf"
+              className="relative inline-flex overflow-hidden group rounded-xl p-[1.5px] transition-transform hover:-translate-y-0.5"
+            >
+              <span 
+                className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] opacity-100" 
+                style={{ backgroundImage: 'conic-gradient(from 0deg, transparent 0% 35%, #6253e1 50%, transparent 50% 85%, #04befe 100%)' }} 
+              />
+              <div className="relative inline-flex h-full w-full items-center justify-center rounded-[10px] bg-white dark:bg-slate-900 px-5 py-2.5 text-sm font-bold text-slate-800 dark:text-white gap-2 transition-colors">
+                <Download size={16} className="text-[#6253e1] dark:text-[#04befe] group-hover:translate-y-0.5 transition-transform" /> 
+                CV
+              </div>
+            </a>
 
+            {/* Hire Me 按钮改成 rounded-xl */}
             <a href="#contact" onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }} 
-              className="px-8 py-3 text-white rounded-full text-base font-bold hover:shadow-lg hover:shadow-[#6253e1]/25 transition-all hover:-translate-y-0.5"
+              className="px-6 py-2.5 text-white rounded-xl text-sm font-bold shadow-md hover:shadow-lg hover:shadow-[#6253e1]/25 transition-all hover:-translate-y-0.5"
               style={gradientStyle}>
               Hire Me
             </a>
           </div>
 
-          <div className="xl:hidden flex items-center gap-4">
-             <button onClick={toggleTheme} className="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800">
-              {theme === 'dark' ? <Sun size={24} className="text-yellow-400" /> : <Moon size={24} className="text-slate-600" />}
+          <div className="xl:hidden flex items-center gap-3">
+             <button onClick={toggleTheme} className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800">
+              {theme === 'dark' ? <Sun size={20} className="text-yellow-400" /> : <Moon size={20} className="text-slate-600" />}
             </button>
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-slate-700 dark:text-slate-200">
-              {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+              {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
           </div>
         </div>
@@ -204,26 +220,42 @@ const App: React.FC = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="xl:hidden fixed top-[81px] left-0 w-screen bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-gray-200 dark:border-slate-800 z-[999] overflow-hidden shadow-2xl"
+            className="xl:hidden fixed top-[77px] left-0 w-screen bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-gray-200 dark:border-slate-800 z-[999] overflow-hidden shadow-2xl"
           >
             <div className="flex flex-col p-6 space-y-2">
               {navLinks.map((link) => (
                 <a key={link.name} href={link.href} onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                  className={`px-4 py-4 rounded-xl text-lg font-medium transition-all block ${activeSection === link.id ? 'text-white shadow-md' : 'text-gray-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
+                  className={`px-4 py-3.5 rounded-xl text-base font-medium transition-all block ${activeSection === link.id ? 'text-white shadow-md' : 'text-gray-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-slate-800'}`}
                   style={activeSection === link.id ? gradientStyle : {}}>
                   {link.name}
                 </a>
               ))}
-              <div className="h-px bg-gray-200 dark:bg-slate-800 my-3"></div>
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <button className="flex items-center justify-center gap-2 px-4 py-3 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-800 dark:text-white rounded-xl font-bold text-lg shadow-sm">
-                  <Download size={20} /> CV
-                </button>
+              <div className="h-px bg-gray-200 dark:bg-slate-800 my-4"></div>
+              <div className="grid grid-cols-2 gap-4">
+                
+                {/* 移动端 CV 按钮 (同样流光边框 + rounded-xl) */}
+                <a 
+                  href="/Resume.pdf" 
+                  download="Loh_Jin_Pin_Resume.pdf"
+                  className="relative inline-flex overflow-hidden group w-full rounded-xl p-[1.5px] transition-transform hover:-translate-y-0.5"
+                >
+                  <span 
+                    className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] opacity-100" 
+                    style={{ backgroundImage: 'conic-gradient(from 0deg, transparent 0% 35%, #6253e1 50%, transparent 50% 85%, #04befe 100%)' }} 
+                  />
+                  <div className="relative inline-flex h-full w-full items-center justify-center rounded-[10px] bg-white dark:bg-slate-900 py-3 text-base font-bold text-slate-800 dark:text-white gap-2 transition-colors">
+                    <Download size={18} className="text-[#6253e1] dark:text-[#04befe] group-hover:translate-y-0.5 transition-transform" /> 
+                    CV
+                  </div>
+                </a>
+
+                {/* 移动端 Hire Me 按钮 (rounded-xl) */}
                 <a href="#contact" onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }} 
-                  className="px-4 py-3 text-center text-white rounded-xl font-bold text-lg shadow-lg"
+                  className="py-3 flex items-center justify-center text-white rounded-xl font-bold text-base shadow-lg"
                   style={gradientStyle}>
                   Hire Me
                 </a>
+
               </div>
             </div>
           </motion.div>
@@ -242,7 +274,7 @@ const App: React.FC = () => {
         <Contact />
       </main>
 
-      {/* Back to Top Button (Exactly matching the image style) */}
+      {/* Back to Top Button */}
       <AnimatePresence>
         {showScrollTop && (
           <motion.button
@@ -250,11 +282,11 @@ const App: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.5 }}
             onClick={scrollToTop}
-            className="fixed bottom-10 right-10 z-[1001] w-14 h-14 rounded-full flex items-center justify-center text-white back-to-top-glow transition-all duration-300"
+            className="fixed bottom-10 right-10 z-[1001] w-12 h-12 rounded-xl flex items-center justify-center text-white back-to-top-glow transition-all duration-300"
             style={gradientStyle}
             aria-label="Back to Top"
           >
-            <ArrowUp size={24} strokeWidth={2.5} />
+            <ArrowUp size={22} strokeWidth={2.5} />
           </motion.button>
         )}
       </AnimatePresence>

@@ -1,347 +1,297 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { SKILLS, HOBBIES, SOFT_SKILLS, LANGUAGES, CONTACT_DETAILS } from '../constants';
-import { Globe, Lightbulb, Code2, Target, MapPin, Download } from 'lucide-react';
+// 移除了引入的 LANGUAGES，因为我们在下方直接定制了你专属的语言数据
+import { SKILLS, HOBBIES, SOFT_SKILLS } from '../constants'; 
+import { Globe, Lightbulb, Code2, Target, MapPin, Download, Github, Linkedin, Mail, GraduationCap, MessageCircle } from 'lucide-react';
+
+// 定制你的真实语言数据与熟练度
+const MY_LANGUAGES = [
+  { name: 'Chinese', level: 'Native', percentage: 95, icon: <MessageCircle size={16} /> },
+  { name: 'English', level: 'Professional', percentage: 80, icon: <MessageCircle size={16} /> },
+  { name: 'Malay', level: 'Conversational', percentage: 60, icon: <MessageCircle size={16} /> },
+];
 
 const About: React.FC = () => {
   return (
-    <section id="about" className="py-20 min-h-screen relative">
-      {/* 
-        Injecting custom CSS for the Premium Shine Effect 
-        这部分CSS负责那个“高级亮光”扫过的动画
-      */}
+    <section id="about" className="pt-10 pb-10 min-h-screen relative font-sans">
+      {/* 注入所有的自定义动画 (按钮反光 + 进度条流光) */}
       <style>{`
         .btn-premium {
           position: relative;
           overflow: hidden;
           transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        
-        /* The Shine Element */
         .btn-premium::after {
           content: '';
           position: absolute;
-          top: 0;
-          left: -150%;
-          width: 100%;
-          height: 100%;
-          background: linear-gradient(
-            to right, 
-            transparent 0%, 
-            rgba(255, 255, 255, 0.4) 50%, 
-            transparent 100%
-          );
+          top: 0; left: -150%;
+          width: 100%; height: 100%;
+          background: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
           transform: skewX(-25deg);
           pointer-events: none;
-          transition: none;
         }
-
-        /* Trigger Shine on Hover */
         .btn-premium:hover::after {
           animation: shine-slide 0.7s ease-in-out;
         }
-
         @keyframes shine-slide {
           0% { left: -150%; }
           100% { left: 150%; }
         }
+
+        /* 进度条流动光效 */
+        @keyframes shimmer-slide {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        .animate-shimmer {
+          animation: shimmer-slide 2s linear infinite;
+        }
+        
+        /* 进度条背景渐变呼吸 */
+        @keyframes bg-shift {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-bg-shift {
+          background-size: 200% auto;
+          animation: bg-shift 3s ease infinite;
+        }
       `}</style>
 
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 md:px-6">
         
-        {/* Header */}
         <motion.h2 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-bold text-center mb-12 text-glow-flow"
+          className="text-3xl md:text-4xl font-extrabold text-center mb-6 text-slate-800 dark:text-white"
         >
           About Me
         </motion.h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           
-          {/* Left Column: Profile Card (Takes 4/12 columns) */}
+          {/* 左侧：个人资料卡片 */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="lg:col-span-4 h-full"
           >
-             <div className="bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-xl hover-shine flex flex-col h-full">
+             <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg hover:shadow-xl transition-shadow flex flex-col h-full">
                  
-                 {/* Top Section: Identity */}
                  <div className="flex flex-col items-center">
-                     {/* Profile Image */}
-                     <div className="w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden mb-6 shadow-2xl bg-gray-200 dark:bg-slate-700 relative group flex-shrink-0 border-4 border-white dark:border-slate-600">
+                     <div className="w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden mb-4 shadow-xl bg-gray-200 dark:bg-slate-700 relative group flex-shrink-0 border-[3px] border-white dark:border-slate-600">
+                        {/* 这里自动抓取了你 GitHub 的真实头像！如果想换回本地，改成 src="/profile.jpg" 即可 */}
                         <img 
-                         src="https://picsum.photos/600/800" 
-                         alt="Alex Johnson" 
+                         src="https://avatars.githubusercontent.com/Woshipin" 
+                         alt="Loh Jin Pin" 
                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                      </div>
-                     
-                     {/* Name */}
-                     <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 text-center">Alex Johnson</h3>
-                     
-                     {/* Roles Badges */}
-                     <div className="flex flex-wrap justify-center gap-3 w-full">
-                        <span className="px-4 py-2 rounded-xl bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 text-sm font-bold border border-violet-200 dark:border-violet-700/50 shadow-sm">
-                          Full Stack Developer
-                        </span>
-                        <span className="px-4 py-2 rounded-xl bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 text-sm font-bold border border-cyan-200 dark:border-cyan-700/50 shadow-sm">
-                          Software Engineering
-                        </span>
+                     <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 text-center">Loh Jin Pin</h3>
+                     <div className="flex flex-wrap justify-center gap-2 w-full mb-4">
+                        <span className="px-3 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold border border-indigo-200 dark:border-indigo-700/50">Full Stack Developer</span>
+                        <span className="px-3 py-1 rounded-lg bg-cyan-100 dark:bg-cyan-900/40 text-cyan-700 dark:text-cyan-300 text-xs font-bold border border-cyan-200 dark:border-cyan-700/50">Software Engineering</span>
                      </div>
                  </div>
 
-                 {/* Middle Section: Actions & Contact (Flex Grow to fill space) */}
-                 <div className="flex-grow flex flex-col justify-center items-center w-full py-8 space-y-6">
-                    {/* Location */}
-                    <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm font-medium bg-gray-100 dark:bg-slate-700/50 px-4 py-1.5 rounded-full border border-gray-200 dark:border-slate-600">
-                        <MapPin size={14} className="text-red-500" />
+                 <div className="flex flex-col items-center w-full space-y-4 mb-4">
+                    <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400 text-xs font-bold bg-gray-100 dark:bg-slate-700/50 px-3 py-1 rounded-full border border-gray-200 dark:border-slate-600">
+                        <MapPin size={12} className="text-red-500" />
                         <span>Malaysia</span>
                     </div>
 
-                    {/* 
-                        Social Icons Row - PREMIUM BUTTONS
-                        完全还原提供的图片设计：圆角矩形 + 纯色深背景 + 亮光效果
-                    */}
-                    <div className="flex gap-5">
-                        {CONTACT_DETAILS.filter(c => ['LinkedIn', 'GitHub', 'Email'].includes(c.type)).map((contact, i) => {
-                            
-                            // Define Premium Styles
-                            const getPremiumStyle = (type: string) => {
-                                switch(type) {
-                                    case 'LinkedIn': 
-                                        // LinkedIn Brand Blue, Solid
-                                        return "bg-[#0077b5] shadow-lg shadow-blue-500/30 border border-white/10";
-                                    case 'GitHub': 
-                                        // DARK MODE STYLE (Matching the user's image)
-                                        // Dark background, White outline look
-                                        return "bg-[#181717] dark:bg-[#0d1117] shadow-lg shadow-gray-900/40 border border-white/10";
-                                    case 'Email': 
-                                        // Gmail Red, Solid
-                                        return "bg-[#EA4335] shadow-lg shadow-red-500/30 border border-white/10";
-                                    default:
-                                        return "bg-slate-700";
-                                }
-                            };
-
-                            return (
-                                <a 
-                                    key={i} 
-                                    href={contact.link} 
-                                    target="_blank" 
-                                    rel="noreferrer"
-                                    // btn-premium class triggers the CSS animation defined above
-                                    className={`w-16 h-16 flex items-center justify-center rounded-2xl text-white hover:scale-105 btn-premium ${getPremiumStyle(contact.type)}`}
-                                    title={contact.type}
-                                >
-                                    {React.cloneElement(contact.icon as React.ReactElement<any>, { 
-                                      className: "w-8 h-8", // Larger icon to match the image style
-                                      strokeWidth: 2 
-                                    })}
-                                </a>
-                            );
-                        })}
+                    <div className="flex gap-4">
+                        <a href="mailto:ahpin7762@gmail.com" target="_blank" rel="noreferrer" className="w-11 h-11 flex items-center justify-center rounded-xl text-white bg-[#EA4335] shadow-lg shadow-red-500/20 border border-white/10 btn-premium hover:scale-105" title="Email">
+                            <Mail size={20} />
+                        </a>
+                        <a href="https://www.linkedin.com/in/loh-jin-pin-a882a1360" target="_blank" rel="noreferrer" className="w-11 h-11 flex items-center justify-center rounded-xl text-white bg-[#0077b5] shadow-lg shadow-blue-500/20 border border-white/10 btn-premium hover:scale-105" title="LinkedIn">
+                            <Linkedin size={20} />
+                        </a>
+                        <a href="https://github.com/Woshipin" target="_blank" rel="noreferrer" className="w-11 h-11 flex items-center justify-center rounded-xl text-white bg-[#181717] dark:bg-[#0d1117] shadow-lg shadow-gray-900/30 border border-white/10 btn-premium hover:scale-105" title="GitHub">
+                            <Github size={20} />
+                        </a>
                     </div>
 
-                    {/* CV Button */}
-                    <button className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-violet-600 to-cyan-500 text-white rounded-xl font-bold shadow-lg shadow-violet-500/20 hover:shadow-violet-500/40 hover:scale-105 transition-all text-sm w-full max-w-[85%] justify-center">
-                        <Download size={18} />
+                    <a href="/Resume.pdf" download="Loh_Jin_Pin_Resume.pdf" className="flex items-center justify-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#04befe] to-[#6253e1] text-white rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all text-sm w-full max-w-[85%]">
+                        <Download size={16} />
                         Download CV
-                    </button>
+                    </a>
                  </div>
 
-                 {/* Bottom Section: Stats & Status */}
-                 <div className="w-full space-y-4 mt-auto">
-                    
-                    {/* Availability Status - Fills the gap */}
-                    <div className="bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3 flex items-center justify-center gap-3 animate-fade-in">
-                         <div className="relative flex h-3 w-3">
+                 <div className="w-full space-y-3 mt-auto">
+                    <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-2.5 flex items-center justify-center gap-2">
+                         <span className="relative flex h-2.5 w-2.5">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                         </div>
-                         <span className="text-emerald-700 dark:text-emerald-300 font-semibold text-sm">Available for Work</span>
+                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                         </span>
+                         <span className="text-emerald-700 dark:text-emerald-400 font-bold text-xs tracking-wide">Available for Work</span>
                     </div>
 
-                    {/* Projects Stat */}
-                    <div className="flex items-center justify-between p-5 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm hover:border-blue-500 transition-colors group/stat cursor-default">
-                       <div className="flex items-center gap-4">
-                          <div className="p-3 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-xl text-white shadow-md group-hover/stat:scale-110 transition-transform duration-300">
-                             <Code2 size={24} />
-                          </div>
-                          <span className="font-medium text-gray-600 dark:text-gray-300">Projects</span>
-                       </div>
-                       <span className="text-xl font-bold text-gray-900 dark:text-white">5+</span>
-                    </div>
-
-                    {/* Experience Stat */}
-                    <div className="flex items-center justify-between p-5 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm hover:border-fuchsia-500 transition-colors group/stat cursor-default">
-                       <div className="flex items-center gap-4">
-                          <div className="p-3 bg-gradient-to-br from-fuchsia-500 to-pink-500 rounded-xl text-white shadow-md group-hover/stat:scale-110 transition-transform duration-300">
-                             <Target size={24} />
-                          </div>
-                          <span className="font-medium text-gray-600 dark:text-gray-300">Experience</span>
-                       </div>
-                       <span className="text-xl font-bold text-gray-900 dark:text-white">1 Year</span>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="flex flex-col items-center p-3 bg-white/50 dark:bg-slate-900/50 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+                         <Code2 size={18} className="text-[#04befe] mb-1" />
+                         <span className="text-sm font-black text-gray-900 dark:text-white">5+</span>
+                         <span className="text-[10px] font-bold text-gray-500 uppercase">Projects</span>
+                      </div>
+                      <div className="flex flex-col items-center p-3 bg-white/50 dark:bg-slate-900/50 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+                         <Target size={18} className="text-[#6253e1] mb-1" />
+                         <span className="text-sm font-black text-gray-900 dark:text-white">1 Year</span>
+                         <span className="text-[10px] font-bold text-gray-500 uppercase">Experience</span>
+                      </div>
                     </div>
                  </div>
              </div>
           </motion.div>
 
-          {/* Right Column: Journey & Tech Skills (Takes 8/12 columns) */}
-          <div className="lg:col-span-8 space-y-6 flex flex-col h-full">
+          {/* 右侧：学历与技术栈 */}
+          <div className="lg:col-span-8 flex flex-col gap-4 h-full">
             
-            {/* My Journey */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-xl hover-shine"
+              className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 md:p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg"
             >
-              <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                <span className="text-3xl">💼</span> <span className="text-glow-flow">My Journey</span>
+              <h3 className="text-xl md:text-2xl font-extrabold mb-4 flex items-center gap-2 text-slate-800 dark:text-white">
+                <GraduationCap className="w-6 h-6 text-[#6253e1]" /> Education Background
               </h3>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-                I'm a Software Engineering graduate with practical experience in building modern web applications using 
-                <span className="font-semibold text-violet-500"> React</span>, 
-                <span className="font-semibold text-violet-500"> Next.js</span>, and 
-                <span className="font-semibold text-violet-500"> Laravel</span>.
-              </p>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                Passionate about creating beautiful, functional web experiences. I love tackling complex problems and 
-                transforming requirements into robust, scalable software solutions.
-              </p>
+              
+              <div className="border-l-2 border-[#6253e1]/30 pl-4 relative">
+                <div className="absolute w-3 h-3 bg-[#6253e1] rounded-full -left-[7px] top-1.5 shadow-[0_0_10px_rgba(98,83,225,0.6)]"></div>
+                
+                <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-1">
+                  <h4 className="text-lg font-bold text-gray-900 dark:text-white leading-tight">Bachelor of Software Engineering</h4>
+                  <span className="text-xs font-bold text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/40 px-2.5 py-1 rounded-md mt-1 md:mt-0">
+                    06/03/2023 – 25/05/2025
+                  </span>
+                </div>
+                <div className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Southern University College</div>
+                
+                <div className="inline-block text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/30 px-3 py-1 rounded-md border border-emerald-200 dark:border-emerald-800/50 mb-3">
+                  🔥 GPA: 3.86 &nbsp;|&nbsp; CGPA: 3.50 <span className="font-medium opacity-80">(Last Semester 2024)</span>
+                </div>
+                
+                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed text-justify">
+                  Full-time Bachelor of Software Engineering. Courses include web-based development, software engineering, 
+                  database systems, mobile application development, graduation project, software design, software quality, 
+                  software testing, software process, software maintenance and evolution, software development, 
+                  object-oriented programming, data structure and algorithm, and getting data to generate visual diagrams using Python.
+                </p>
+              </div>
             </motion.div>
 
-            {/* Technical Skills */}
+            {/* 技术栈 Card (保留蓝紫色的流光) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-xl hover-shine flex-grow"
+              className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 md:p-6 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg flex-grow"
             >
-              <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                <span className="text-3xl">🚀</span> Technical Skills
+              <h3 className="text-xl md:text-2xl font-extrabold mb-5 flex items-center gap-2 text-slate-800 dark:text-white">
+                <span className="text-2xl">🚀</span> Technical Skills
               </h3>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                 {SKILLS.map((skill, index) => (
-                  <div key={index} className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow">
-                    <div className="flex justify-between mb-2">
-                      <span className="font-semibold dark:text-gray-200">{skill.name}</span>
-                      <span className="text-xs px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400">{skill.category}</span>
+                  <div key={index} className="bg-white/50 dark:bg-slate-900/50 p-3 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+                    <div className="flex justify-between mb-1.5 items-center">
+                      <span className="text-sm font-bold text-gray-800 dark:text-gray-200">{skill.name}</span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">{skill.category}</span>
                     </div>
-                    <div className="h-3 w-full bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden relative">
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.percentage}%` }}
                         viewport={{ once: true }}
-                        transition={{ duration: 1.5, ease: "easeOut", delay: index * 0.1 }}
-                        className="h-full rounded-full relative bg-gradient-to-r from-violet-500 via-cyan-400 to-violet-500 bg-[length:200%_100%] animate-gradient"
+                        transition={{ duration: 1.5, ease: "easeOut", delay: index * 0.05 }}
+                        className="h-full rounded-full relative bg-gradient-to-r from-[#04befe] via-[#6253e1] to-[#04befe] animate-bg-shift overflow-hidden"
                       >
-                         <div className="absolute top-0 left-0 bottom-0 right-0 bg-gradient-to-r from-transparent via-white/40 to-transparent w-full -translate-x-full animate-shimmer"></div>
+                         <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-shimmer" />
                       </motion.div>
                     </div>
-                    <div className="text-right mt-1 text-xs text-gray-500 dark:text-gray-400 font-medium">{skill.percentage}%</div>
                   </div>
                 ))}
               </div>
             </motion.div>
           </div>
 
-          {/* Bottom Row Items - Hobbies, Soft Skills, Languages */}
+          {/* 下方三栏: Hobbies, Soft Skills, Languages */}
           
-          {/* Hobbies */}
-          <motion.div 
-             initial={{ opacity: 0, y: 20 }}
-             whileInView={{ opacity: 1, y: 0 }}
-             viewport={{ once: true }}
-             transition={{ delay: 0.2 }}
-             className="lg:col-span-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-xl flex flex-col h-full"
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+             className="lg:col-span-4 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg flex flex-col h-full"
           >
-             <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                <span className="text-3xl">🎯</span> Hobbies & Interests
-             </h3>
-             <div className="grid grid-cols-2 gap-4 flex-grow">
+             <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800 dark:text-white">🎯 Hobbies</h3>
+             <div className="grid grid-cols-2 gap-3 flex-grow">
                {HOBBIES.map((hobby, index) => (
-                 <motion.div 
-                   key={index} 
-                   whileHover={{ scale: 1.05 }}
-                   className="flex flex-col items-center justify-center p-4 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm text-center aspect-square hover-shine"
-                 >
-                   <div className={`p-4 ${hobby.color} rounded-2xl text-white mb-3 shadow-lg`}>
-                     {hobby.icon}
-                   </div>
-                   <span className="font-medium text-sm text-gray-800 dark:text-gray-200">{hobby.name}</span>
-                 </motion.div>
+                 <div key={index} className="flex flex-col items-center justify-center p-3 bg-white/50 dark:bg-slate-900/50 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm text-center">
+                   <div className={`p-2.5 ${hobby.color} rounded-xl text-white mb-2`}>{hobby.icon}</div>
+                   <span className="font-bold text-xs text-gray-800 dark:text-gray-200">{hobby.name}</span>
+                 </div>
                ))}
              </div>
           </motion.div>
 
-          {/* Soft Skills */}
-          <motion.div 
-             initial={{ opacity: 0, y: 20 }}
-             whileInView={{ opacity: 1, y: 0 }}
-             viewport={{ once: true }}
-             transition={{ delay: 0.3 }}
-             className="lg:col-span-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-xl h-full"
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }}
+             className="lg:col-span-4 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg h-full"
           >
-             <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                <Lightbulb className="w-8 h-8 text-yellow-500" /> Soft Skills
+             <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800 dark:text-white">
+                <Lightbulb className="w-5 h-5 text-yellow-500" /> Soft Skills
              </h3>
-             <div className="space-y-4">
+             <div className="space-y-3">
                {SOFT_SKILLS.map((skill, index) => (
-                 <div key={index} className="flex items-center p-4 bg-white dark:bg-slate-900 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm hover:border-violet-500/50 transition-colors hover-shine">
-                    <div className={`p-3 ${skill.color} rounded-xl text-white shadow-md flex-shrink-0`}>
-                      {skill.icon}
-                    </div>
-                    <div className="ml-4">
-                      <h4 className="font-bold text-gray-800 dark:text-white">{skill.title}</h4>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">{skill.description}</p>
+                 <div key={index} className="flex items-center p-3 bg-white/50 dark:bg-slate-900/50 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+                    <div className={`p-2.5 ${skill.color} rounded-lg text-white shadow-sm flex-shrink-0`}>{skill.icon}</div>
+                    <div className="ml-3">
+                      <h4 className="font-bold text-sm text-gray-800 dark:text-white leading-tight">{skill.title}</h4>
+                      <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">{skill.description}</p>
                     </div>
                  </div>
                ))}
              </div>
           </motion.div>
 
-          {/* Languages */}
-          <motion.div 
-             initial={{ opacity: 0, y: 20 }}
-             whileInView={{ opacity: 1, y: 0 }}
-             viewport={{ once: true }}
-             transition={{ delay: 0.4 }}
-             className="lg:col-span-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm p-8 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-xl hover-shine h-full"
+          {/* =======================================
+              LANGUAGES (恢复了青色 + 流光效果 + 特定数据)
+              ======================================= */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }}
+             className="lg:col-span-4 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg h-full"
           >
-             <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                <Globe className="w-8 h-8 text-cyan-500" /> Languages
+             <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-slate-800 dark:text-white">
+                <Globe className="w-5 h-5 text-emerald-500" /> Languages
              </h3>
-             <div className="space-y-6">
-               {LANGUAGES.map((lang, index) => (
-                 <div key={index} className="space-y-2 bg-white dark:bg-slate-900 p-4 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
-                   <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                         <div className="p-2 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-lg text-white shadow-sm">
+             <div className="space-y-4">
+               {MY_LANGUAGES.map((lang, index) => (
+                 <div key={index} className="bg-white/50 dark:bg-slate-900/50 p-3.5 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+                   <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2.5">
+                         {/* 图标背景恢复青色渐变 */}
+                         <div className="p-1.5 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-lg text-white">
                            {lang.icon}
                          </div>
-                         <span className="font-bold dark:text-gray-200">{lang.name}</span>
+                         <span className="font-bold text-sm dark:text-gray-200">{lang.name}</span>
                       </div>
-                      <span className="text-xs px-2 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 font-medium">
+                      {/* 标签文字恢复青色 */}
+                      <span className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 font-bold">
                         {lang.level}
                       </span>
                    </div>
-                   <div className="h-2 w-full bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden mt-2">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${lang.percentage}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.2, delay: 0.2 + index * 0.1 }}
-                        className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 shadow-[0_0_10px_rgba(16,185,129,0.5)]"
-                      />
+                   
+                   {/* 进度条恢复青色渐变 + 扫描流光 */}
+                   <div className="h-1.5 w-full bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden relative">
+                      <motion.div 
+                        initial={{ width: 0 }} 
+                        whileInView={{ width: `${lang.percentage}%` }} 
+                        viewport={{ once: true }} 
+                        transition={{ duration: 1.2, delay: index * 0.1 }}
+                        className="h-full rounded-full relative bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-400 animate-bg-shift overflow-hidden"
+                      >
+                         {/* 白色扫描流光动画 */}
+                         <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-shimmer" />
+                      </motion.div>
                    </div>
                  </div>
                ))}
