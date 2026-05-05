@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-// 移除了引入的 LANGUAGES，因为我们在下方直接定制了你专属的语言数据
+// 确保你的常量文件引入正确
 import { SKILLS, HOBBIES, SOFT_SKILLS } from '../constants'; 
-import { Globe, Lightbulb, Code2, Target, MapPin, Download, Github, Linkedin, Mail, GraduationCap, MessageCircle } from 'lucide-react';
+import { Globe, Lightbulb, Code2, Target, MapPin, Download, Github, Linkedin, Mail, GraduationCap, MessageCircle, Bot, Cpu } from 'lucide-react';
 
 // 定制你的真实语言数据与熟练度
 const MY_LANGUAGES = [
@@ -10,6 +10,10 @@ const MY_LANGUAGES = [
   { name: 'English', level: 'Professional', percentage: 80, icon: <MessageCircle size={16} /> },
   { name: 'Malay', level: 'Conversational', percentage: 60, icon: <MessageCircle size={16} /> },
 ];
+
+// 新增的 AI 数据
+const AI_TOOLS = ['Claude Code', 'Gemini', 'ChatGPT', 'DeepSeek', 'Qwen', 'Mistral'];
+const AI_AGENTS = ['Trae', 'Google Antigravity', 'Cursor', 'Roo Code', 'Copilot'];
 
 const About: React.FC = () => {
   return (
@@ -72,18 +76,18 @@ const About: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           
-          {/* 左侧：个人资料卡片 */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-4 h-full"
-          >
-             <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg hover:shadow-xl transition-shadow flex flex-col h-full">
-                 
+          {/* 左侧：个人资料卡片 + AI Tools (上下排列) */}
+          <div className="lg:col-span-4 flex flex-col gap-4 h-full">
+            
+            {/* 1. 个人资料卡片 */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg hover:shadow-xl transition-shadow flex flex-col"
+            >
                  <div className="flex flex-col items-center">
                      <div className="w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden mb-4 shadow-xl bg-gray-200 dark:bg-slate-700 relative group flex-shrink-0 border-[3px] border-white dark:border-slate-600">
-                        {/* 这里自动抓取了你 GitHub 的真实头像！如果想换回本地，改成 src="/profile.jpg" 即可 */}
                         <img 
                          src="https://avatars.githubusercontent.com/Woshipin" 
                          alt="Loh Jin Pin" 
@@ -143,8 +147,52 @@ const About: React.FC = () => {
                       </div>
                     </div>
                  </div>
-             </div>
-          </motion.div>
+            </motion.div>
+
+            {/* 2. 新增的 AI Tools & Agents 卡片 */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg flex-grow flex flex-col justify-center"
+            >
+              <h3 className="text-lg md:text-xl font-extrabold mb-4 flex items-center gap-2 text-slate-800 dark:text-white">
+                <Bot className="w-6 h-6 text-fuchsia-500" /> AI Arsenal
+              </h3>
+
+              <div className="space-y-4">
+                {/* AI Tools */}
+                <div>
+                  <h4 className="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider flex items-center gap-1.5">
+                    <Cpu size={14} className="text-[#04befe]" /> AI Tools
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {AI_TOOLS.map(tool => (
+                      <span key={tool} className="px-2.5 py-1 text-xs font-bold rounded-lg bg-cyan-50 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-700/50 hover:bg-cyan-100 dark:hover:bg-cyan-900/50 transition-colors cursor-default">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* AI Agents */}
+                <div>
+                  <h4 className="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider flex items-center gap-1.5">
+                    <Target size={14} className="text-[#6253e1]" /> AI Agents
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {AI_AGENTS.map(agent => (
+                      <span key={agent} className="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors cursor-default">
+                        {agent}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+          </div>
 
           {/* 右侧：学历与技术栈 */}
           <div className="lg:col-span-8 flex flex-col gap-4 h-full">
@@ -183,7 +231,7 @@ const About: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* 技术栈 Card (保留蓝紫色的流光) */}
+            {/* 技术栈 Card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -254,9 +302,7 @@ const About: React.FC = () => {
              </div>
           </motion.div>
 
-          {/* =======================================
-              LANGUAGES (恢复了青色 + 流光效果 + 特定数据)
-              ======================================= */}
+          {/* LANGUAGES */}
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }}
              className="lg:col-span-4 bg-white/60 dark:bg-slate-800/60 backdrop-blur-md p-5 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-lg h-full"
           >
@@ -268,19 +314,16 @@ const About: React.FC = () => {
                  <div key={index} className="bg-white/50 dark:bg-slate-900/50 p-3.5 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
                    <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2.5">
-                         {/* 图标背景恢复青色渐变 */}
                          <div className="p-1.5 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-lg text-white">
                            {lang.icon}
                          </div>
                          <span className="font-bold text-sm dark:text-gray-200">{lang.name}</span>
                       </div>
-                      {/* 标签文字恢复青色 */}
                       <span className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 font-bold">
                         {lang.level}
                       </span>
                    </div>
                    
-                   {/* 进度条恢复青色渐变 + 扫描流光 */}
                    <div className="h-1.5 w-full bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden relative">
                       <motion.div 
                         initial={{ width: 0 }} 
@@ -289,7 +332,6 @@ const About: React.FC = () => {
                         transition={{ duration: 1.2, delay: index * 0.1 }}
                         className="h-full rounded-full relative bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-400 animate-bg-shift overflow-hidden"
                       >
-                         {/* 白色扫描流光动画 */}
                          <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-shimmer" />
                       </motion.div>
                    </div>
