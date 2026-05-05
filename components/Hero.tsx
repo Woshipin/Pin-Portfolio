@@ -109,7 +109,7 @@ const Hero: React.FC = () => {
             </a>
 
             {/* 按钮 2 */}
-            <a href="/Resume.pdf" download="Loh_Jin_Pin_Resume.pdf" className="relative inline-flex overflow-hidden group flex-1 sm:flex-none rounded-xl p-[2px] shadow-md transition-transform hover:-translate-y-1">
+            <a href="/Loh-Jin-Pin_Resume.pdf" download="Loh_Jin_Pin_Resume.pdf" className="relative inline-flex overflow-hidden group flex-1 sm:flex-none rounded-xl p-[2px] shadow-md transition-transform hover:-translate-y-1">
               <span 
                 className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] opacity-100" 
                 style={{ backgroundImage: 'conic-gradient(from 0deg, transparent 0% 35%, #6253e1 50%, transparent 50% 85%, #04befe 100%)' }}

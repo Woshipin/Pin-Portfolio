@@ -119,7 +119,7 @@ const About: React.FC = () => {
                         </a>
                     </div>
 
-                    <a href="/Resume.pdf" download="Loh_Jin_Pin_Resume.pdf" className="flex items-center justify-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#04befe] to-[#6253e1] text-white rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all text-sm w-full max-w-[85%]">
+                    <a href="/Loh-Jin-Pin_Resume.pdf" download="Loh_Jin_Pin_Resume.pdf" className="flex items-center justify-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#04befe] to-[#6253e1] text-white rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all text-sm w-full max-w-[85%]">
                         <Download size={16} />
                         Download CV
                     </a>

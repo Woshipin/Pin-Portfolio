@@ -180,7 +180,7 @@ const App: React.FC = () => {
 
             {/* CV 按钮 (采用与 Hero 相同的炫酷流光边框 + rounded-xl) */}
             <a 
-              href="/Resume.pdf" 
+              href="/Loh-Jin-Pin_Resume.pdf" 
               download="Loh_Jin_Pin_Resume.pdf"
               className="relative inline-flex overflow-hidden group rounded-xl p-[1.5px] transition-transform hover:-translate-y-0.5"
             >
@@ -235,7 +235,7 @@ const App: React.FC = () => {
                 
                 {/* 移动端 CV 按钮 (同样流光边框 + rounded-xl) */}
                 <a 
-                  href="/Resume.pdf" 
+                  href="/Loh-Jin-Pin_Resume.pdf" 
                   download="Loh_Jin_Pin_Resume.pdf"
                   className="relative inline-flex overflow-hidden group w-full rounded-xl p-[1.5px] transition-transform hover:-translate-y-0.5"
                 >
@@ -291,10 +291,10 @@ const App: React.FC = () => {
         )}
       </AnimatePresence>
 
-      <footer className="py-8 text-center text-sm text-gray-500 dark:text-gray-400 bg-white/50 dark:bg-slate-900/50 backdrop-blur border-t border-gray-200 dark:border-slate-800 relative z-10">
+      {/* <footer className="py-8 text-center text-sm text-gray-500 dark:text-gray-400 bg-white/50 dark:bg-slate-900/50 backdrop-blur border-t border-gray-200 dark:border-slate-800 relative z-10">
         <p>© {new Date().getFullYear()} All rights reserved.</p>
         <p className="mt-2 text-xs opacity-70">Built with React, Tailwind CSS & Framer Motion</p>
-      </footer>
+      </footer> */}
     </div>
   );
 };

@@ -166,7 +166,7 @@ const Contact: React.FC = () => {
 
               {/* 4. Download CV Button (Hero Section 动画) */}
               <a 
-                href="/Resume.pdf" 
+                href="/Loh-Jin-Pin_Resume.pdf" 
                 download="Loh_Jin_Pin_Resume.pdf"
                 className="relative inline-flex overflow-hidden group w-full rounded-xl p-[1px] transition-transform hover:-translate-y-0.5"
               >
